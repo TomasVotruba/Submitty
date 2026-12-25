@@ -291,7 +291,7 @@ class Utils {
      * @return \Closure
      */
     public static function getCompareByReference() {
-        return function ($a, $b) {
+        return function ($a, $b): int {
             return strcmp(spl_object_hash($a), spl_object_hash($b));
         };
     }

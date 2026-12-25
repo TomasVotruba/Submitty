@@ -132,7 +132,7 @@ class NotificationController extends AbstractController {
         $this->core->loadMasterConfig();
         $this->core->loadMasterDatabase();
         $courses = $this->core->getQueries()->getCourseForUserId($user_id);
-        $courses = array_filter($courses, function ($c) use ($term, $course) {
+        $courses = array_filter($courses, function ($c) use ($term, $course): bool {
             return !($c->getTerm() === $term && $c->getTitle() === $course);
         });
         $default = $this->core->getQueries()->getNotificationDefault($user_id);
