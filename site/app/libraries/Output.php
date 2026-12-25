@@ -155,7 +155,7 @@ HTML;
             return $plural;
         }, ["is_safe" => ["html"]]));
 
-        $this->twig->addFunction(new \Twig\TwigFunction("add_twig_module_js", function ($name) {
+        $this->twig->addFunction(new \Twig\TwigFunction("add_twig_module_js", function ($name): void {
             $this->addInternalModuleTwigJs($name);
         }));
 
