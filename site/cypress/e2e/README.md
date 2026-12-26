@@ -1,4 +1,4 @@
-# Cypress has been split up into six groups that run separately.
+# Cypress has been split up into groups that run separately.
 
 cypress-system is where all the tests that require system changes to occur before the tests can be run, that being the autograding tests, different login tests, etc.
 This is also where the accessibility test has been placed, to free space for other tests in the Admin folder.
@@ -6,6 +6,8 @@ This is also where the accessibility test has been placed, to free space for oth
 Cypress-Admin is all the tests that are 'top level' system tests that don't require changes to the system, or instructor level tests.
 
 Cypress-Feature is all the tests that focus on features of Submitty, that arent directly related to creating, editing, submitting to, or grading gradeables. 
+
+Cypress-Communication is all the tests that focus on communication between users of a course: the forum, live chat, office hours queue, polls, emails and notifications. 
 
 Cypress-Gradeable is all the tests that ARE directly related to creating, editing, submitting to, or grading gradeables. 
 
