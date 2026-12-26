@@ -74,6 +74,7 @@ runs:
       with:
         php-version: ${{ env.PHP_VER }}
         extensions: imagick, ldap
+        coverage: ${{ env.SETUP_COVERAGE }}
 
     - name: Set Timezone
       run: |
