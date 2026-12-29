@@ -14,7 +14,6 @@ use app\libraries\plagiarism\PlagiarismUtils;
 use DateTime;
 
 /**
- * Class PlagiarismConfig
  * @package app\entities\plagiarism
  */
 #[ORM\Entity]
@@ -82,7 +81,6 @@ class PlagiarismConfig {
     /* FUNCTIONS */
 
     /**
-     * PlagiarismConfig constructor.
      * @throws ValidationException
      */
     public function __construct(

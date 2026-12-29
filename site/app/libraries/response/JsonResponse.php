@@ -5,7 +5,6 @@ namespace app\libraries\response;
 use app\libraries\Core;
 
 /**
- * Class JsonResponse
  * @package app\libraries\response
  */
 class JsonResponse implements ResponseInterface {
@@ -13,7 +12,6 @@ class JsonResponse implements ResponseInterface {
     public $json;
 
     /**
-     * JsonResponse constructor.
      * Returns a Jsend format json response
      * (see http://submitty.org/developer/json_responses)
      * @param mixed|null $data

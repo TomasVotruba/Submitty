@@ -15,7 +15,6 @@ use app\views\admin\ConfigurationView;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * Class ConfigurationController
  * @package app\controllers\admin
  */
 #[AccessControl(role: "INSTRUCTOR")]

@@ -7,7 +7,6 @@ use app\models\AbstractModel;
 use app\models\User;
 
 /**
- * Class LateDayInfo
  * @package app\models\gradeable
  *
  * Late day calculation per graded gradeable (per user)
@@ -63,7 +62,6 @@ class LateDayInfo extends AbstractModel {
     protected $id = null;
 
     /**
-     * LateDayInfo constructor.
      * @param array $event_info The information for the given graded gradeable or late day update
      */
     public function __construct(Core $core, User $user, array $event_info) {

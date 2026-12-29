@@ -6,8 +6,6 @@ namespace app\exceptions;
 
 class AuthorizationException extends BaseException {
     /**
-     * AuthorizationException constructor.
-     *
      * @param int         $code
      * @param \Exception  $previous
      */

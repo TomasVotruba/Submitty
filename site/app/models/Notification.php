@@ -6,8 +6,6 @@ use app\libraries\Core;
 use app\libraries\DateUtils;
 
 /**
- * Class Notification
- *
  * @method void     setViewOnly($view_only)
  * @method void     setId($id)
  * @method void     setComponent($component)
@@ -23,8 +21,6 @@ use app\libraries\DateUtils;
  * @method void setCourse(string $course)
  * @method void setCourseName(string $course_name)
 
-
- *
  * @method bool     isViewOnly()
  * @method int      getId()
  * @method string   getComponent()
@@ -102,9 +98,6 @@ class Notification extends AbstractModel implements \JsonSerializable {
     protected ?string $gradeable_id = null;
 
 
-    /**
-     * Notifications constructor.
-     */
     public function __construct(Core $core) {
         parent::__construct($core);
     }

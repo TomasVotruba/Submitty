@@ -10,7 +10,6 @@ use app\models\AbstractModel;
 use app\libraries\NumberUtils;
 
 /**
- * Class Component
  * @package app\models\gradeable
  *
  * All data describing the configuration of a Gradeable Component
@@ -79,7 +78,6 @@ class Component extends AbstractModel {
     const PDF_PAGE_NONE = 0;
 
     /**
-     * Component constructor.
      * @param array $details
      * @throws \InvalidArgumentException if any of the details were not found or invalid, or the gradeable was null
      * @throws ValidationException If the provided point details are incompatible

@@ -25,7 +25,6 @@ use app\views\admin\PlagiarismView;
 use app\entities\plagiarism\PlagiarismConfig;
 
 /**
- * Class PlagiarismController
  * @package app\controllers\admin
  */
 #[AccessControl(role: "INSTRUCTOR")]

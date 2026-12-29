@@ -5,8 +5,6 @@ namespace app\libraries;
 use app\models\User;
 
 /**
- * Class DateUtils
- *
  * Utility functions for interacting with dates and times
  */
 class DateUtils {

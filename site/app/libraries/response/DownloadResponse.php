@@ -5,7 +5,6 @@ namespace app\libraries\response;
 use app\libraries\Core;
 
 /**
- * Class DownloadResponse
  * @package app\libraries\response
  */
 class DownloadResponse implements ResponseInterface {
@@ -13,9 +12,6 @@ class DownloadResponse implements ResponseInterface {
     public string $title;
     public string $file_type;
 
-    /**
-     * DownloadResponse constructor.
-     */
     private function __construct(string $data = '', string $title = 'downloaded_file', string $file_type = 'text/plain') {
         $this->contents = $data;
         $this->title = $title;

@@ -17,7 +17,6 @@ use app\libraries\response\DownloadResponse;
 use WebSocket;
 
 /**
- * Class SimpleGraderController
  * @package app\controllers\grading
  */
 #[AccessControl(permission: "grading.simple")]

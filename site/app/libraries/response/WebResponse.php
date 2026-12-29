@@ -5,7 +5,6 @@ namespace app\libraries\response;
 use app\libraries\Core;
 
 /**
- * Class WebResponse
  * @package app\libraries\response
  */
 class WebResponse implements ResponseInterface {
@@ -19,8 +18,6 @@ class WebResponse implements ResponseInterface {
     public $parameters;
 
     /**
-     * WebResponse constructor.
-     *
      * The first argument is a string if it's a top level view or an
      * array of strings if its a view in a subdirectory/sub-namespace.
      *

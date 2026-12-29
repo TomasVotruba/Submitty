@@ -7,8 +7,6 @@ use app\libraries\DiffViewer;
 use app\libraries\Utils;
 
 /**
- * Class GradeableAutocheck
- *
  * Contains information pertaining to the autocheck element that's contained within a
  * GradeableTestcase. There is 0+ autochecks per GradeableTestcase.
  *
@@ -44,8 +42,6 @@ class GradeableAutocheck extends AbstractModel {
     protected $display_as_sequence_diagram;
 
     /**
-     * GradeableAutocheck constructor.
-     *
      * @param array $details
      * @param string $course_path
      * @param string $results_path

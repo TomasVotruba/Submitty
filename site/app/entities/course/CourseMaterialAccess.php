@@ -7,7 +7,6 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * Class CourseMaterialAccess
  * @package app\entities\course
  */
 #[ORM\Entity]

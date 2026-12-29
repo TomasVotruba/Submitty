@@ -6,8 +6,6 @@ namespace app\exceptions;
 
 class MalformedDataException extends BaseException {
     /**
-     * MalformedDataException constructor.
-     *
      * @param string      $message
      * @param int         $code
      * @param \Exception  $previous

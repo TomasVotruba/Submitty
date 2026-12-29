@@ -10,7 +10,6 @@ use Doctrine\ORM\Mapping as ORM;
 use DateTime;
 
 /**
- * Class PlagiarismRunAccess
  * @package app\entities\plagiarism
  */
 #[ORM\Entity]
@@ -30,9 +29,6 @@ class PlagiarismRunAccess {
     #[ORM\Column(type: Types::DATETIMETZ_MUTABLE)]
     protected DateTime $timestamp;
 
-    /**
-     * PlagiarismRunAccess constructor.
-     */
     public function __construct(PlagiarismConfig $lichen_run_id, string $user_id) {
         $this->lichen_run = $lichen_run_id;
         $this->user_id = $user_id;

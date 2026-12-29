@@ -21,8 +21,6 @@ use app\repositories\VcsAuthTokenRepository;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * Class AuthenticationController
- *
  * Controller to deal with user authentication and de-authentication. The actual lifting is done through Core
  * and the associated registered IAuthentication interface returning whether or not we were able to actually
  * authenticate the user or not, and then the controller redirects on that answer.
@@ -35,8 +33,6 @@ class AuthenticationController extends AbstractController {
     private $logged_in;
 
     /**
-     * AuthenticationController constructor.
-     *
      * @param bool $logged_in
      */
     public function __construct(Core $core, $logged_in = false) {

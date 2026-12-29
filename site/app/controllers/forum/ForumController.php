@@ -30,9 +30,6 @@ use DateTime;
  */
 #[Enabled(feature: "forum")]
 class ForumController extends AbstractController {
-    /**
-     * ForumHomeController constructor.
-     */
     public function __construct(Core $core) {
         parent::__construct($core);
     }

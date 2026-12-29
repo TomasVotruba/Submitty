@@ -3,8 +3,6 @@
 namespace app\libraries;
 
 /**
- * Class Logger
- *
  * Static class which we can use to log various parts of the system. Primiarly, we log either errors (to *_error)
  * or access (to *_access) logs which we can use to help debug certain issues people have with the system as well
  * as use for certain effects like monitoring usage for people suspected of cheating or the like. Primarily, we

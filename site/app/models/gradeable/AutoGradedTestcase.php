@@ -8,7 +8,6 @@ use app\models\AbstractModel;
 use app\models\GradeableAutocheck;
 
 /**
- * Class AutoGradedTestcase
  * @package app\models\gradeable
  *
  * @method float getPoints()

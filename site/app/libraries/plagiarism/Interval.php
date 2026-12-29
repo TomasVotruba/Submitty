@@ -8,9 +8,6 @@ class Interval {
     private string $type;
     private array $others = [];
 
-    /**
-     * Interval constructor.
-     */
     public function __construct(int $start, int $end, string $type) {
         $this->start = $start;
         $this->end = $end;

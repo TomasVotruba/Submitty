@@ -15,7 +15,6 @@ use app\views\admin\EmailRoomSeatingView;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * Class EmailRoomSeatingController
  * @package app\controllers\admin
  */
 #[AccessControl(role: "INSTRUCTOR")]

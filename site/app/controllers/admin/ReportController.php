@@ -28,7 +28,6 @@ use app\models\RainbowCustomization;
 use app\exceptions\ValidationException;
 
 /**
- * Class ReportController
  * @package app\controllers\admin
  */
 #[AccessControl(role: "INSTRUCTOR")]

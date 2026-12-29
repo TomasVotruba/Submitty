@@ -7,7 +7,6 @@ use app\libraries\routers\AccessControl;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * Class GradeOverrideController
  * @package app\controllers\admin
  */
 #[AccessControl(role: "INSTRUCTOR")]

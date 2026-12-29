@@ -1974,8 +1974,6 @@ HTML;
     }
 
     /**
-     * Render the Peer Participation panel
-     *
      * @param bool $anonymize Show anonymous IDs instead of real user IDs
      */
     public function renderPeerParticipationPanel(GradedGradeable $graded_gradeable, bool $anonymize = false): string {
@@ -2057,7 +2055,6 @@ HTML;
     }
 
     /**
-     * Render the Grade Inquiry panel
      * @return string
      */
     public function renderGradeInquiryPanel(GradedGradeable $graded_gradeable, bool $can_inquiry) {

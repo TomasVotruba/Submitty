@@ -16,8 +16,6 @@ use Symfony\Component\Routing\Annotation\Route;
 use app\controllers\SelfRejoinController;
 
 /**
- * Class HomePageController
- *
  * Controller to deal with the submitty home page. Once the user has been authenticated, but before they have
  * selected which course they want to access, they are forwarded to the home page.
  */
@@ -26,8 +24,6 @@ class HomePageController extends AbstractController {
     private array $courses = [];
 
     /**
-     * HomePageController constructor.
-     *
      * @param Core $core Core Submitty application object
      */
     public function __construct(Core $core) {

@@ -5,8 +5,6 @@ namespace app\models;
 use app\libraries\Core;
 
 /**
- * Class Email
- *
  * @method void     setSubject($sub)
  * @method void     setBody($bod)
  * @method void     setUserId($uid)
@@ -44,7 +42,6 @@ class Email extends AbstractModel {
     protected $to_name;
 
     /**
-     * Email constructor.
      * details must contain a subject, a body, and a user id or email address to send to.
      */
     public function __construct(Core $core, array $details = []) {

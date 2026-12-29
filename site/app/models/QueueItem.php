@@ -5,7 +5,6 @@ namespace app\models;
 use app\libraries\FileUtils;
 
 /**
- * Class QueueItem
  * Helper class used to interpret the files read in the autograding json files
  * @method array getGradingQueueObj()
  * @method int getStartTime()

@@ -8,8 +8,6 @@ use app\libraries\Core;
 use app\libraries\FileUtils;
 
 /**
- * Class Config
- *
  * This class handles and contains all of the variables necessary for running
  * the application. These variables are loaded from a combination of files and tables from
  * the database. We also allow for using this to write back to the variables within the database
@@ -384,9 +382,6 @@ class Config extends AbstractModel {
      * @var string */
     protected $php_user;
 
-    /**
-     * Config constructor.
-     */
     public function __construct(Core $core) {
         parent::__construct($core);
         $this->timezone = new \DateTimeZone($this->default_timezone);

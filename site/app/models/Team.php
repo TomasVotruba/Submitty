@@ -7,8 +7,6 @@ use app\libraries\FileUtils;
 use app\models\gradeable\Gradeable;
 
 /**
- * Class Team
- *
  * @method string getId()
  * @method string[] getMemberUserIds()
  * @method string[] getInvitedUserIds()
@@ -52,7 +50,6 @@ class Team extends AbstractModel implements \JsonSerializable {
      * @var number Maximum length of the team name */
     const MAX_TEAM_NAME_LENGTH = 30;
     /**
-     * Team constructor.
      * @param array $details
      */
     public function __construct(Core $core, $details) {
@@ -117,7 +114,6 @@ class Team extends AbstractModel implements \JsonSerializable {
     }
 
     /**
-     * Get registration section
      * @return integer
      */
     public function getRegistrationSection() {
@@ -125,7 +121,6 @@ class Team extends AbstractModel implements \JsonSerializable {
     }
 
     /**
-     * Get rotating section
      * @return integer
      */
     public function getRotatingSection() {

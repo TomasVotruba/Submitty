@@ -3,8 +3,6 @@
 namespace app\libraries;
 
 /**
- * Class ErrorMessages
- *
  * Helper class for converting PHP error codes into actual messages that can be displayed
  * to the user so they don't have to try and look up these codes in the PHP manual
  */

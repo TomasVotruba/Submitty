@@ -7,7 +7,6 @@ use app\libraries\DateUtils;
 use app\models\AbstractModel;
 
 /**
- * Class AutoGradedVersionHistory
  * @package app\models\gradeable
  *
  * @method \DateTime getQueueTime()

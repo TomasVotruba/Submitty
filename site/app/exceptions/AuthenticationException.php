@@ -6,8 +6,6 @@ namespace app\exceptions;
 
 class AuthenticationException extends BaseException {
     /**
-     * AuthenticationException constructor.
-     *
      * @param string      $message
      * @param int         $code
      * @param \Exception  $previous

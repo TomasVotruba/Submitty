@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace app\exceptions;
 
 /**
- * Class ValidationException
  * @package app\exceptions
  *
  * When one or more properties fail validation and these errors must be
@@ -13,8 +12,6 @@ namespace app\exceptions;
  */
 class ValidationException extends BaseException {
     /**
-     * ValidationException constructor.
-     *
      * @param string      $message
      * @param string[]    $details An array of error messages indexed by class property name
      * @param int         $code

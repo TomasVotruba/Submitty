@@ -6,8 +6,6 @@ use app\libraries\Core;
 use app\libraries\FileUtils;
 
 /**
- * Class Locale
- *
  * Class to manage localization data for the language used
  * on the site frontend.
  */

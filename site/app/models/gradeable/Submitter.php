@@ -8,7 +8,6 @@ use app\models\Team;
 use app\models\User;
 
 /**
- * Class Submitter
  * @package app\models\gradeable
  *
  * A trivial wrapper around a Team or a User instance so the GradedGradeable can
@@ -19,7 +18,6 @@ class Submitter extends AbstractModel implements \JsonSerializable {
     private $team_or_user;
 
     /**
-     * Submitter constructor.
      * @param Team|User $team_or_user The object for the submitter (team or user)
      */
     public function __construct(Core $core, $team_or_user) {

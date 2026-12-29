@@ -65,9 +65,6 @@ class OfficeHoursQueueModel extends AbstractModel {
     ];
 
 
-    /**
-     * OfficeHoursQueueModel constructor.
-     */
     public function __construct(Core $core, $full_history = false) {
         parent::__construct($core);
         $index = 0;

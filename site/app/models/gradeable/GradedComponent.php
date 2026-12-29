@@ -10,7 +10,6 @@ use app\models\User;
 use app\libraries\NumberUtils;
 
 /**
- * Class GradedComponent
  * @package app\models\gradeable
  *
  * @method int getComponentId()
@@ -78,7 +77,6 @@ class GradedComponent extends AbstractModel {
     protected $verify_time = null;
 
     /**
-     * GradedComponent constructor.
      * @param TaGradedGradeable $ta_graded_gradeable The grade this component belongs to
      * @param Component $component The component this grade is associated with
      * @param User $grader The user who graded this component
@@ -342,7 +340,6 @@ class GradedComponent extends AbstractModel {
     }
 
     /**
-     * Gets the verifier
      * @return User
      */
     public function getVerifier() {

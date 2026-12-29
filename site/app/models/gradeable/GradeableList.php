@@ -9,8 +9,6 @@ use app\models\AbstractModel;
 use app\models\User;
 
 /**
- * Class GradeableList
- *
  * Container of gradeables in the system. This loads all the gradeables for either the logged in
  * user or a specific user, split up into several different lists depending on type, as well as
  * how the dates are configured for that gradeable. The order of the gradeables in these lists
@@ -72,8 +70,6 @@ class GradeableList extends AbstractModel {
     protected $now;
 
     /**
-     * GradeableList constructor.
-     *
      * @param ?User $user The user to filter gradeables by (null if current user)
      * @param ?array<string, \app\models\gradeable\Gradeable> $gradeables
      * @throws \Exception if a Gradeable failed to load from the database

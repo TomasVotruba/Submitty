@@ -7,8 +7,6 @@ use app\libraries\FileUtils;
 use app\entities\forum\Post;
 
 /**
- * Class ForumUtils
- *
  * Contains various useful functions for interacting with the forum
  */
 class ForumUtils {

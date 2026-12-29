@@ -45,7 +45,6 @@ class SimpleGradeOverriddenUser extends AbstractModel {
     protected $comment;
 
     /**
-     * User constructor.
      * @param array $details
      */
     public function __construct(Core $core, $details) {

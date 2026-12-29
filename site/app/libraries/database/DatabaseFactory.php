@@ -6,8 +6,6 @@ use app\exceptions\NotImplementedException;
 use app\libraries\Core;
 
 /**
- * Class DatabaseFactory
- *
  * Factory class that we can use to contain the logic for what database provider and queries classes
  * we should use given some driver, so that it's not contained within Core and allows for a bit of
  * separation of concerns and smaller functions and easier unit testing around the DB infrastructure.
@@ -24,8 +22,6 @@ class DatabaseFactory {
     private string $driver;
 
     /**
-     * DatabaseFactory constructor.
-     *
      * @param string $driver driver to use for getting the instantiated AbstractDatabase class
      *                       as well as appropriate query class.
      */

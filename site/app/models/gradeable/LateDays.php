@@ -8,7 +8,6 @@ use app\models\AbstractModel;
 use app\models\User;
 
 /**
- * Class LateDays
  * @package app\models\gradeable
  *
  * Late day calculation model per user
@@ -27,7 +26,6 @@ class LateDays extends AbstractModel {
     protected $late_days_updates = [];
 
     /**
-     * LateDays constructor.
      * NOTE: use LateDays::fromUser if you want to use default gradeable filtering behavior
      * @param GradedGradeable[] $graded_gradeables An array of only GradedGradeables
      * @param bool $reCache

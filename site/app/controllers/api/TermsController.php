@@ -11,8 +11,6 @@ use app\libraries\response\JsonResponse;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * Class TermsController
- *
  * Controller to deal with the submitty term API.
  */
 class TermsController extends AbstractController {

@@ -13,7 +13,6 @@ use Symfony\Component\Routing\Annotation\Route;
 use app\models\gradeable\LateDays;
 
 /**
- * Class LateController
  * @package app\controllers\admin
  */
 #[AccessControl(role: "INSTRUCTOR")]

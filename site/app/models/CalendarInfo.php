@@ -9,8 +9,6 @@ use app\models\gradeable\GradeableList;
 use app\views\NavigationView;
 
 /**
- * Class CalendarInfo
- *
  * Container of information used to fill the calendar.
  */
 class CalendarInfo extends AbstractModel {

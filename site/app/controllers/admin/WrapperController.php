@@ -11,7 +11,6 @@ use app\libraries\response\WebResponse;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * Class WrapperController
  * @package app\controllers\admin
  */
 #[AccessControl(permission: "admin.wrapper")]

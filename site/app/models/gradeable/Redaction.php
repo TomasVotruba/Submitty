@@ -6,7 +6,6 @@ use app\models\AbstractModel;
 use app\libraries\Core;
 
 /**
- * Class Redaction
  * @package app\models\gradeable
  *
  * All data describing the configuration of a gradeable redaction
@@ -17,7 +16,6 @@ use app\libraries\Core;
  * @method float getY1()
  * @method float getX2()
  * @method float getY2()
- *
  */
 class Redaction extends AbstractModel implements \JsonSerializable {
     /** @prop

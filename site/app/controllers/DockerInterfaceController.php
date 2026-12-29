@@ -12,10 +12,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use app\models\DockerUI;
 
 /**
- * Class DockerInterfaceController
- *
  * Works with Docker to provide a user interface
- *
  */
 class DockerInterfaceController extends AbstractController {
     /**

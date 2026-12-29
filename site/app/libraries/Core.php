@@ -23,8 +23,6 @@ use Psr\Log\NullLogger;
 use BrowscapPHP\Browscap;
 
 /**
- * Class Core
- *
  * This is the core of the application that contains references to the other main
  * libraries (such as Database, Session, etc.) that the application relies on.
  */
@@ -66,8 +64,6 @@ class Core {
 
 
     /**
-     * Core constructor.
-     *
      * This sets up our core for usage, by starting up our Output class as well as any $_SESSION variables that we
      * need. This should be called first, then loadConfig() and then loadDatabases().
      */

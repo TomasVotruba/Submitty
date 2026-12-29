@@ -40,7 +40,6 @@ class Breadcrumb extends AbstractModel {
 
 
     /**
-     * Breadcrumb constructor.
      * @param string|null $url
      * @param string|null $external_url
      */

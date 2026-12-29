@@ -10,7 +10,6 @@ use app\libraries\FileUtils;
 use app\libraries\DateUtils;
 
 /**
- * Class StudentActivityDashboardController
  * @package app\controllers\admin
  */
 

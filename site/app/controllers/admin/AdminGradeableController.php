@@ -22,7 +22,6 @@ use app\libraries\response\WebResponse;
 use app\models\gradeable\Redaction;
 
 /**
- * Class AdminGradeableController
  * @package app\controllers\admin
  */
 #[AccessControl(role: "INSTRUCTOR")]

@@ -5,8 +5,6 @@ namespace app\libraries\database;
 use Doctrine\DBAL\Result;
 
 /**
- * Class DatabaseRowIterator
- *
  * This class allows you to iterate through a ResultSet from the DB loading only one row at a time into memory,
  * which is useful for some of the larger queries of the system. Additionally, one can pass in a callback function
  * to be applied to each row returned by the Iterator before it's returned to the caller which is useful for
@@ -23,8 +21,6 @@ class DatabaseRowIterator implements \Iterator {
     private bool $valid = true;
 
     /**
-     * DatabaseRowIterator constructor.
-     *
      * @param null|callable    $callback
      */
     public function __construct(Result $result, $callback = null) {

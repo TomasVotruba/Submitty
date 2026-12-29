@@ -5,8 +5,6 @@ namespace app\libraries;
 use app\exceptions\FileReadException;
 
 /**
- * Class FileUtils
- *
  * Contains various useful functions for interacting with files and directories.
  */
 class FileUtils {

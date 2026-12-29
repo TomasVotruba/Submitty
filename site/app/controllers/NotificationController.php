@@ -10,10 +10,6 @@ use app\libraries\response\RedirectResponse;
 use app\models\Notification;
 use Symfony\Component\Routing\Annotation\Route;
 
-/**
- * Class NotificationController
- *
- */
 class NotificationController extends AbstractController {
     const NOTIFICATION_SELECTIONS = [
         'merge_threads',

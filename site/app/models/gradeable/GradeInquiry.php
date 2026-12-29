@@ -7,7 +7,6 @@ use app\libraries\DateUtils;
 use app\models\AbstractModel;
 
 /**
- * Class GradeInquiry
  * @package app\models\gradeable
  *
  * @method \DateTime getTimestamp()

@@ -8,7 +8,6 @@ use app\libraries\FileUtils;
 use app\libraries\GradeableType;
 
 /**
- * Class RainbowCustomization
  * @package app\models
  *
  * This class is a RainbowGrades Customization.  It may contain the data found in customization.json but it also
@@ -539,8 +538,6 @@ class RainbowCustomization extends AbstractModel {
 
 
     /**
-     * Get display benchmarks
-     *
      * Get a multidimensional array that contains not only a list of usable display benchmarks but also which ones
      * are in use (in the customization.json)
      *
@@ -639,7 +636,6 @@ class RainbowCustomization extends AbstractModel {
     }
 
     /**
-     * Get display description
      * @return array<string>  array of display description
      */
     public function getDisplayDescription(): array {

@@ -7,7 +7,6 @@ use app\libraries\DateUtils;
 use app\models\User;
 
 /**
- * Class UserProfileView
  * @package app\views
  */
 class UserProfileView extends AbstractView {

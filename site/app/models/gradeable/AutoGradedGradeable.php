@@ -7,7 +7,6 @@ use app\libraries\GradingQueue;
 use app\models\AbstractModel;
 
 /**
- * Class AutoGradedGradeable
  * @package app\models\gradeable
  *
  * @method int getActiveVersion()
@@ -25,7 +24,6 @@ class AutoGradedGradeable extends AbstractModel {
     protected $auto_graded_versions = [];
 
     /**
-     * AutoGradedGradeable constructor.
      * @throws \InvalidArgumentException if any of the details are invalid or the graded gradeable is null
      */
     public function __construct(Core $core, GradedGradeable $graded_gradeable, array $details) {

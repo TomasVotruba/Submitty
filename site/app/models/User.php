@@ -9,8 +9,6 @@ use Egulias\EmailValidator\EmailValidator;
 use Egulias\EmailValidator\Validation\RFCValidation;
 
 /**
- * Class User
- *
  * @method string getId()
  * @method void setId(string $id) Get the id of the loaded user
  * @method string getNumericId()
@@ -233,8 +231,6 @@ class User extends AbstractModel implements \JsonSerializable {
     protected $date_format = 'YMD';
 
     /**
-     * User constructor.
-     *
      * @param array $details
      */
     public function __construct(Core $core, $details = []) {

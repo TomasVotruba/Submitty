@@ -286,7 +286,6 @@ class Gradeable extends AbstractModel {
     protected bool $has_unseen_gradeable_notification = false;
 
     /**
-     * Gradeable constructor.
      * @throws \InvalidArgumentException if any of the details were not found or invalid
      * @throws ValidationException If any of the dates are incompatible or invalid
      */
@@ -972,7 +971,6 @@ class Gradeable extends AbstractModel {
     }
 
     /**
-     * Sets the peer grading set
      * @param int $peer_grading_set Must be at least 0
      */
     public function setPeerGradingSet(int $peer_grading_set) {

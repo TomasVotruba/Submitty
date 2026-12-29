@@ -6,7 +6,6 @@ use app\libraries\Core;
 use app\libraries\FileUtils;
 
 /**
- * Class Course
  * Holds basic information about courses. Used on homepage.
  * @method string getTerm()
  * @method string getTermName()
@@ -38,7 +37,6 @@ class Course extends AbstractModel {
     const ARCHIVED_STATUS = 2;
 
     /**
-     * Course constructor.
      * @param array $details
      */
     public function __construct(Core $core, $details) {

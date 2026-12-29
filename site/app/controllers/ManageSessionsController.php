@@ -11,7 +11,6 @@ use app\repositories\SessionRepository;
 use app\views\ManageSessionsView;
 
 /**
- * Class ManageSessionsController
  * @package app\controllers
  */
 class ManageSessionsController extends AbstractController {

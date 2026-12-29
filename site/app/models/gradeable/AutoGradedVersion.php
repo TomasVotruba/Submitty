@@ -9,7 +9,6 @@ use app\libraries\GradingQueue;
 use app\models\AbstractModel;
 
 /**
- * Class AutoGradedVersion
  * @package app\models\gradeable
  *
  * Data about and results of autograding for one submission version
@@ -88,7 +87,6 @@ class AutoGradedVersion extends AbstractModel {
     private $queue_position = null;
 
     /**
-     * AutoGradedVersion constructor.
      * @throws \InvalidArgumentException If the submission time failed to parse
      */
     public function __construct(Core $core, GradedGradeable $graded_gradeable, array $details) {

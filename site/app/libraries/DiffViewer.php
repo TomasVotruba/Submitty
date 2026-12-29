@@ -3,8 +3,6 @@
 namespace app\libraries;
 
 /**
- * Class DiffViewer
- *
  * Given an expected, actual, and differences file,
  * will generate the display for them (in either
  * HTML or plain-text)

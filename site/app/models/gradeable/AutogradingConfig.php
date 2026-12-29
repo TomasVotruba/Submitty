@@ -9,7 +9,6 @@ use app\models\notebook\UserSpecificNotebook;
 use app\models\notebook\Notebook;
 
 /**
- * Class AutogradingConfig
  * @package app\models\gradeable
  *
  * TODO: evaluate which fields need to be loaded from the config file

@@ -32,8 +32,6 @@ use app\models\gradeable\AutoGradedVersion;
 use app\models\gradeable\LateDayInfo;
 
 /**
- * DatabaseQueries
- *
  * This class contains all database functions that the Submitty application will run against either
  * of the two connected databases (the main submitty one and the course specific one). Each query in
  * each function is defined by the general SQL specification so we could reasonably expect it possible

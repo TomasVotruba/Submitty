@@ -11,7 +11,6 @@ use Doctrine\ORM\Mapping as ORM;
 use app\libraries\SessionManager;
 
 /**
- * Class Session
  * @package app\entities
  */
 #[ORM\Entity(repositoryClass: SessionRepository::class)]

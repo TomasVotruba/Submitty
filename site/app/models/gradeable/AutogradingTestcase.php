@@ -7,7 +7,6 @@ use app\libraries\Utils;
 use app\models\AbstractModel;
 
 /**
- * Class AutogradingTestcase
  * @package app\models\gradeable
  *
  * @method getIndex();
@@ -61,8 +60,6 @@ class AutogradingTestcase extends AbstractModel {
     protected $publish_actions = false;
 
     /**
-     * GradeableTestcase constructor.
-     *
      * @param array $testcase
      * @param int $idx
      */

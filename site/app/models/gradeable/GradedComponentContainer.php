@@ -9,7 +9,6 @@ use app\models\User;
 use app\libraries\NumberUtils;
 
 /**
- * Class GradedComponentContainer
  * @package app\models\gradeable
  *
  * A convenience layer for managing and calculating the aggregate
@@ -27,9 +26,6 @@ class GradedComponentContainer extends AbstractModel {
      * @var GradedComponent[] The graded components for this Component */
     protected $graded_components = [];
 
-    /**
-     * GradedComponentContainer constructor.
-     */
     public function __construct(Core $core, TaGradedGradeable $ta_graded_gradeable, Component $component) {
         parent::__construct($core);
 

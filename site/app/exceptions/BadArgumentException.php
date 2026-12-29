@@ -6,8 +6,6 @@ namespace app\exceptions;
 
 class BadArgumentException extends BaseException {
     /**
-     * BadArgumentException constructor.
-     *
      * @param string      $message
      * @param int         $code
      * @param \Exception  $previous

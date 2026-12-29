@@ -8,8 +8,6 @@ use DateInterval;
 use DateTime;
 
 /**
- * Class SessionManager
- *
  * Handles dealing with session information given a session id or
  * a user id. The session allows for a user to remain logged in
  * as well as contains their CSRF token that was generated when
@@ -25,9 +23,6 @@ class SessionManager {
      */
     private $session = null;
 
-    /**
-     * SessionManager constructor.
-     */
     public function __construct(Core $core) {
         $this->core = $core;
     }

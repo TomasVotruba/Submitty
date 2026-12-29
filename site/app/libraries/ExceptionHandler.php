@@ -5,8 +5,6 @@ namespace app\libraries;
 use app\exceptions\BaseException;
 
 /**
- * Class ExceptionHandler
- *
  * Use this when want to throw an exception, but not necessarily
  * show the exact exception to the user (e.g. throwing database exceptions).
  */

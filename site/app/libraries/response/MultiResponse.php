@@ -19,7 +19,6 @@ class MultiResponse implements ResponseInterface {
     public $redirect_response = null;
 
     /**
-     * Response constructor.
      * @param JsonResponse|null $json_response
      * @param WebResponse|null $web_response
      * @param RedirectResponse|null $redirect_response

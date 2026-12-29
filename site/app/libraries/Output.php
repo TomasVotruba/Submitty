@@ -20,8 +20,6 @@ use Twig\Extra\Markdown\LeagueMarkdown;
 use Ds\Set;
 
 /**
- * Class Output
- *
  * We use this class to act as a wrapper around Twig as well as to hold our output
  * as we build it before final output either when we output at the end of the calling
  * class or if the application has thrown an uncaught exception
@@ -713,7 +711,6 @@ HTML;
     }
 
     /**
-     * Builds a URL
      * @param string[] $parts
      */
     public function buildUrl(array $parts): string {

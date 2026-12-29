@@ -9,7 +9,6 @@ use app\libraries\Core;
 use app\libraries\FileUtils;
 
 /**
- * Class RainbowCustomizationJSON
  * @package app\models
  *
  * This class is a PHP representation of a customization.json file as used in RainbowGrades and provides means
@@ -309,8 +308,6 @@ class RainbowCustomizationJSON extends AbstractModel {
     }
 
     /**
-     * Add an omitted section
-     *
      * @param string $section_id The section id of the section to omit
      */
     public function addOmittedSection(string $section_id): void {
@@ -318,8 +315,6 @@ class RainbowCustomizationJSON extends AbstractModel {
     }
 
     /**
-     * Add a benchmark percent
-     *
      * @param string $benchmark The benchmark - this is the key for this json field
      * @param float $percent The percent - this is the value for this json field
      * @throws BadArgumentException The passed in percent was empty
@@ -333,8 +328,6 @@ class RainbowCustomizationJSON extends AbstractModel {
     }
 
     /**
-     * Add a final cutoff
-     *
      * @param string $cutoff The cutoff - this is the key for this json field
      * @param float $percent The percent - this is the value for this json field
      */
@@ -379,8 +372,6 @@ class RainbowCustomizationJSON extends AbstractModel {
     }
 
     /**
-     * Get messages
-     *
      * @return string[]
      */
     public function getMessages() {

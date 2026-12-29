@@ -10,7 +10,6 @@ use app\libraries\DateUtils;
 use app\libraries\FileUtils;
 
 /**
- * Class DisplayImage
  * @package app\models\image
  *
  * DisplayImage model represents a user's personal head shot.  Users may have multiple images in their user_data
@@ -45,8 +44,6 @@ class DisplayImage extends AbstractModel {
     protected $mime_type;
 
     /**
-     * DisplayImage constructor
-     *
      * Determines the path to the display image based on the display image state.  Also tests to ensure the image
      * is readable at instantiation time.
      *

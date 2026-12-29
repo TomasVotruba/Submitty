@@ -9,7 +9,6 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * Class BannerImage
  * @package app\entities
  */
 #[ORM\Entity(repositoryClass: BannerImageRepository::class)]

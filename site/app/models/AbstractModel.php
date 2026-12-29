@@ -6,8 +6,6 @@ use app\exceptions\PropertyAccessException;
 use app\libraries\Core;
 
 /**
- * Class AbstractModel
- *
  * Base model class that all other models should inherit from as its parent.
  *
  * @method bool isModified()

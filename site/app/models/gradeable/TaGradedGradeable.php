@@ -11,7 +11,6 @@ use app\models\User;
 use FilesystemIterator;
 
 /**
- * Class TaGradedGradeable
  * @package app\models\gradeable
  *
  * @method int getId()
@@ -42,7 +41,6 @@ class TaGradedGradeable extends AbstractModel {
 
 
     /**
-     * TaGradedGradeable constructor.
      * @param array $details A property-name-indexed array of values to construct with
      * @throws \InvalidArgumentException If any of the details are invalid or the graded gradeable is null
      */

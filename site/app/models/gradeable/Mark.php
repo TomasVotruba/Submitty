@@ -7,7 +7,6 @@ use app\models\AbstractModel;
 use app\libraries\NumberUtils;
 
 /**
- * Class Mark
  * @package app\models\gradeable
  *
  * @method int getId()
@@ -43,7 +42,6 @@ class Mark extends AbstractModel {
     private $any_receivers = false;
 
     /**
-     * Mark constructor.
      * @param array $details
      * @throws \InvalidArgumentException if any of the details were not found or invalid, or if the component is null
      */

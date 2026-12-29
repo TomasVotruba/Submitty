@@ -52,7 +52,6 @@ class SimpleLateUser extends AbstractModel {
     protected $reason_for_exception;
 
     /**
-     * User constructor.
      * @param array $details
      */
     public function __construct(Core $core, $details) {

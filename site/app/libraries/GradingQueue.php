@@ -6,7 +6,6 @@ use app\models\gradeable\AutoGradedVersion;
 use app\models\QueueItem;
 
 /**
- * Class GradingQueue
  * @package app\libraries
  *
  * A class to represent the status of the grading queue

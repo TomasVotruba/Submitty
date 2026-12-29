@@ -5,8 +5,6 @@ namespace app\models;
 use app\libraries\Core;
 
 /**
- * Class SimpleStat
-
  * @method bool getComponent()
  * @method string getTitle()
  * @method float getMaxValue()
@@ -17,7 +15,6 @@ use app\libraries\Core;
  * @method int getActiveGradeInquiryCount()
  * @method bool getIsPeerComponent()
  * @method string[] getGraderInfo()
-
  */
 class SimpleStat extends AbstractModel {
     /** @prop

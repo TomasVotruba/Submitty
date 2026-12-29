@@ -3,7 +3,6 @@
 namespace app\libraries;
 
 /**
- * Class CascadingIterator
  * @package app\libraries
  *
  * An iterator that allows for sequentially iterating over each passed
@@ -17,7 +16,6 @@ class CascadingIterator implements \Iterator {
     private int $key = 0;
 
     /**
-     * MultiIterator constructor.
      * @param \Iterator ...$iterators
      */
     public function __construct(...$iterators) {

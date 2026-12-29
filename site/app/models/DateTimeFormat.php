@@ -60,8 +60,6 @@ class DateTimeFormat extends AbstractModel {
     protected $specifier;
 
     /**
-     * DateTimeFormat constructor
-     *
      * @param string $specifier A valid specifier string found in self::SPECIFIERS
      */
     public function __construct(Core $core, string $specifier) {

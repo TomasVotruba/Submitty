@@ -70,7 +70,6 @@ class GradingOrder extends AbstractModel {
     protected $itempool_selected_idx;
 
     /**
-     * GradingOrder constructor.
      * @param User $user The current user (the one that is doing the grading)
      * @param boolean $all
      */

@@ -15,13 +15,9 @@ use app\models\User;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * Class UserProfileController
  * @package app\controllers
  */
 class UserProfileController extends AbstractController {
-    /**
-     * UserProfileController constructor.
-     */
     public function __construct(Core $core) {
         parent::__construct($core);
     }

@@ -6,7 +6,6 @@ use app\libraries\Core;
 use app\models\AbstractModel;
 
 /**
- * Class LeaderboardConfig
  * @package app\models\gradeable
  *
  * @method int getTopVisibleStudents()

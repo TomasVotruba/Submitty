@@ -20,7 +20,6 @@ use app\exceptions\DatabaseException;
 use app\controllers\SelfRejoinController;
 
 /**
- * Class UsersController
  * @package app\controllers\admin
  */
 #[AccessControl(role: "INSTRUCTOR")]

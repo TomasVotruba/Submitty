@@ -8,8 +8,6 @@ use app\exceptions\AuthenticationException;
 use app\exceptions\CurlException;
 
 /**
- * Class PamAuthentication
- *
  * Module that utilizes PAM (@link http://www.linux-pam.org/) to handle authentication.
  * Unfortunately, the PHP-PAM package (@link https://pecl.php.net/package/PAM) is depreciated
  * so to do this requires using a cgi script (@see cgi-bin/pam_check.cgi) that runs python to

@@ -7,7 +7,6 @@ use app\models\AbstractModel;
 use app\models\User;
 
 /**
- * Class GradedGradeable
  * @package app\models\gradeable
  *
  * @method string getGradeableId()
@@ -62,7 +61,6 @@ class GradedGradeable extends AbstractModel {
     protected $active_graders_timestamps;
 
     /**
-     * GradedGradeable constructor.
      * @param Gradeable $gradeable The gradeable associated with this grade
      * @param Submitter $submitter The user or team who submitted for this graded gradeable
      * @param array $details Other construction details (indexed by property name)
@@ -294,7 +292,6 @@ class GradedGradeable extends AbstractModel {
     }
 
     /**
-     * Gets the ta grading score
      * Note: This does not check any consistency with submission version
      *  and graded version
      * @return float

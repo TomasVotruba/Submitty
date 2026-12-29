@@ -3,8 +3,6 @@
 namespace app\libraries;
 
 /**
- * Class NumberUtils
- *
  * Utility functions for interacting with numbers
  */
 class NumberUtils {
