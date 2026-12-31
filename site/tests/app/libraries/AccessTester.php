@@ -214,12 +214,12 @@ class AccessTester extends BaseUnitTest {
 
         /* @var MockObject $queries */
         $queries = $this->core->getQueries();
-        $queries->method("getPeerAssignment")->will(
-            $this->returnValueMap([
+        $queries->method("getPeerAssignment")->willReturnMap(
+            [
                 ["g1", "user1", ["user2", "user3"]],
                 ["g1", "user2", ["user1"]],
                 ["g1", "user3", []]
-            ])
+            ]
         );
 
         $su1 = new Submitter($this->core, $user1);

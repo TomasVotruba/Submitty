@@ -60,7 +60,7 @@ class HomePageControllerTester extends BaseUnitTest {
             ['instructor', true, false, []],
             ['instructor', false, true, []]
         ];
-        $core->getQueries()->method('getCourseForUserId')->will($this->returnValueMap($val_map));
+        $core->getQueries()->method('getCourseForUserId')->willReturnMap($val_map);
         $core->getQueries()->method('wasStudentEverInCourse')->willReturn(true);
         $controller = new HomePageController($core);
         $response = $controller->getCourses()->json_response->json['data'];
@@ -78,7 +78,7 @@ class HomePageControllerTester extends BaseUnitTest {
         $this->assertNotContains($course_2->getCourseInfo(), $response['unarchived_courses']);
 
         $core = $this->createCore(['course' => 'course_dropped', 'semester' => 'f24'], 'other_student');
-        $core->getQueries()->method('getCourseForUserId')->will($this->returnValueMap($val_map));
+        $core->getQueries()->method('getCourseForUserId')->willReturnMap($val_map);
         $core->getQueries()->method('wasStudentEverInCourse')->willReturn(true);
         $controller = new HomePageController($core);
         $response = $controller->getCourses()->json_response->json['data'];
@@ -95,7 +95,7 @@ class HomePageControllerTester extends BaseUnitTest {
         $instruc_map = [
             ['other_student', 'course_dropped', 'f24', false]
         ];
-        $core->getQueries()->method('checkIsInstructorInCourse')->will($this->returnValueMap($instruc_map));
+        $core->getQueries()->method('checkIsInstructorInCourse')->willReturnMap($instruc_map);
         $response = $controller->getCourses(null, true)->json_response->json['data'];
         $this->assertEqualsCanonicalizing(
             [
@@ -108,12 +108,12 @@ class HomePageControllerTester extends BaseUnitTest {
         );
 
         $core = $this->createCore(['course' => 'course_dropped', 'semester' => 'f24'], 'instructor');
-        $core->getQueries()->method('getCourseForUserId')->will($this->returnValueMap($val_map));
+        $core->getQueries()->method('getCourseForUserId')->willReturnMap($val_map);
         $core->getQueries()->method('wasStudentEverInCourse')->willReturn(true);
         $instruc_map = [
             ['instructor', 'course_instructor', 'f24', true]
         ];
-        $core->getQueries()->method('checkIsInstructorInCourse')->will($this->returnValueMap($instruc_map));
+        $core->getQueries()->method('checkIsInstructorInCourse')->willReturnMap($instruc_map);
         $controller = new HomePageController($core);
         $response = $controller->getCourses(null, true)->json_response->json['data'];
         $this->assertEqualsCanonicalizing(
@@ -157,7 +157,7 @@ class HomePageControllerTester extends BaseUnitTest {
             ['testUser', ['a', 'c']],
             ['otherUser', ['b']]
         ];
-        $core->getQueries()->method('getUserGroups')->will($this->returnValueMap($val_map));
+        $core->getQueries()->method('getUserGroups')->willReturnMap($val_map);
         $controller = new HomePageController($core);
         $response = $controller->getGroups();
         $this->assertEquals($val_map[0][1], $response->json_response->json['data']);

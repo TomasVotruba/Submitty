@@ -117,10 +117,10 @@ class BaseUnitTest extends \PHPUnit\Framework\TestCase {
         $mock_queries = $this->createMock(DatabaseQueries::class);
         foreach ($queries as $method => $value) {
             $this->mocked_methods[$method] = false;
-            $mock_queries->method($method)->will($this->returnCallback(function () use ($method, $value) {
+            $mock_queries->method($method)->willReturnCallback(function () use ($method, $value) {
                 $this->mocked_methods[$method] = true;
                 return $value;
-            }));
+            });
         }
         $core->method('getQueries')->willReturn($mock_queries);
 

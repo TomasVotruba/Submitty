@@ -526,14 +526,14 @@ class CourseMaterialsControllerTester extends BaseUnitTest {
                         return false;
                 }
             }))
-            ->will($this->returnCallback(function ($value) use ($course_material) {
+            ->willReturnCallback(function ($value) use ($course_material) {
                 switch (true) {
                     case $value == ['path' => $this->upload_path . "/foo/foo2"]:
                         return $course_material;
                     case $value == ['path' => $this->upload_path . "/foo"]:
                         return $course_material;
                 }
-            }));
+            });
         $this->core->getCourseEntityManager()
             ->expects($this->exactly(3))
             ->method('getRepository')

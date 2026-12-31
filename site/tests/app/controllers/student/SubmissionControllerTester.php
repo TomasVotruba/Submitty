@@ -116,14 +116,14 @@ class SubmissionControllerTester extends BaseUnitTest {
         $database_queries
             ->expects($this->any())
             ->method('getGradeableConfig')
-            ->will($this->returnCallback(function ($arg) use ($gradeable) {
+            ->willReturnCallback(function ($arg) use ($gradeable) {
                 if ($arg === 'test') {
                     return $gradeable;
                 }
                 else {
                     throw new \InvalidArgumentException();
                 }
-            }));
+            });
         $database_queries->method('getGradedGradeable')->willReturn($graded_gradeable);
 
         $this->core->setQueries($database_queries);
@@ -1108,7 +1108,7 @@ class SubmissionControllerTester extends BaseUnitTest {
      * our gradeable list
      */
     public function testErrorInvalidGradeableId() {
-        $this->core->getQueries()->method('getGradeableConfig')->with('fake')->will($this->throwException(new \InvalidArgumentException()));
+        $this->core->getQueries()->method('getGradeableConfig')->with('fake')->willThrowException(new \InvalidArgumentException());
 
         $controller = new SubmissionController($this->core);
         $return = $controller->ajaxUploadSubmission('fake');

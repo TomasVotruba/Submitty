@@ -604,7 +604,7 @@ class GradeableListTester extends BaseUnitTest {
         );
 
         $this->mockGetGradeables($core, $gradeables);
-        $core->getQueries()->method('getHasSubmission')->will($this->onConsecutiveCalls(false, true, false, false, true));
+        $core->getQueries()->method('getHasSubmission')->willReturnOnConsecutiveCalls(false, true, false, false, true);
 
         $list = new GradeableList($core);
         $this->assertCount(4, $list->getSubmittableElectronicGradeables());
