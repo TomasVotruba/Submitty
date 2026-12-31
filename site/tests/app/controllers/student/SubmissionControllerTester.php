@@ -114,7 +114,6 @@ class SubmissionControllerTester extends BaseUnitTest {
         $database_queries = $this->createMock(DatabaseQueries::class);
 
         $database_queries
-            ->expects($this->any())
             ->method('getGradeableConfig')
             ->willReturnCallback(function ($arg) use ($gradeable) {
                 if ($arg === 'test') {

@@ -104,7 +104,7 @@ class BaseUnitTest extends \PHPUnit\Framework\TestCase {
         }
 
         $mock_access = $this->createMock(Access::class);
-        $mock_access->expects($this->any())->method('canI')->willReturnCallback(
+        $mock_access->method('canI')->willReturnCallback(
             function ($permission) use ($access) {
                 if (in_array($permission, $access)) {
                     return true;
