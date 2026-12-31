@@ -179,11 +179,10 @@ class BaseUnitTest extends \PHPUnit\Framework\TestCase {
     /**
      * Utility function that helps us mock Models from our system. Because they rely on the magic __call() function,
      * we cannot directly mock these as we would any other object as then we won't have access to any methods that
-     * require the __call() magic function. However, PHPUnit allows us to specify functions that are mockable (even
-     * if they are not directly defined) via setMethods(), so we use reflection on our given class to get all methods
-     * that are documented in the PHPDoc via the "@method" tag, and then also the defined functions. Kind of hacky,
-     * and does slow testing down some, but it's easier than having to manually update a list of needed functions
-     * when mocking these things.
+     * require the __call() magic function. PHPUnit can only mock methods that exist, so we use reflection on our
+     * given class to get all methods that are documented in the PHPDoc via the "@method" tag, and mock a child class
+     * that defines them. Kind of hacky, and does slow testing down some, but it's easier than having to manually
+     * update a list of needed functions when mocking these things.
      *
      * @noinspection PhpDocMissingThrowsInspection
      *
@@ -191,12 +190,6 @@ class BaseUnitTest extends \PHPUnit\Framework\TestCase {
      */
     public function createMockModel(string $class) {
         if (!isset(static::$mock_builders[$class])) {
-            $builder = $this->getMockBuilder($class)
-                ->disableOriginalConstructor()
-                ->disableOriginalClone()
-                ->disableArgumentCloning()
-                ->disallowMockingUnknownTypes();
-
             /** @noinspection PhpUnhandledExceptionInspection */
             $reflection = new \ReflectionClass($class);
             $magic_methods = [];
@@ -213,15 +206,35 @@ class BaseUnitTest extends \PHPUnit\Framework\TestCase {
                     $real_methods[] = $method->getName();
                 }
             }
-            if (count($real_methods) > 0) {
-                $builder->onlyMethods(array_unique($real_methods));
-            }
+            $magic_methods = array_unique($magic_methods);
+            $mocked_class = $class;
             if (count($magic_methods) > 0) {
-                $builder->addMethods(array_unique($magic_methods));
+                $mocked_class = $this->defineClassWithMagicMethods($reflection, $magic_methods);
             }
+            $builder = $this->getMockBuilder($mocked_class)
+                ->disableOriginalConstructor()
+                ->disableOriginalClone()
+                ->onlyMethods(array_unique(array_merge($real_methods, $magic_methods)));
             static::$mock_builders[$class] = $builder;
         }
         return static::$mock_builders[$class]->getMock();
+    }
+
+    /**
+     * Defines a child class with the given methods, so PHPUnit is able to mock them
+     *
+     * @param string[] $magic_methods
+     * @return class-string
+     */
+    private function defineClassWithMagicMethods(\ReflectionClass $reflection, array $magic_methods): string {
+        $child_class = $reflection->getShortName() . 'WithMagicMethods';
+        $methods = '';
+        foreach ($magic_methods as $magic_method) {
+            $methods .= "public function {$magic_method}(...\$arguments) {}\n";
+        }
+        // phpcs:ignore Squiz.PHP.Eval
+        eval("namespace tests\\mocks; abstract class {$child_class} extends \\{$reflection->getName()} { {$methods} }");
+        return 'tests\\mocks\\' . $child_class;
     }
 
     /**

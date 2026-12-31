@@ -61,10 +61,10 @@ class SqlToolboxControllerTester extends BaseUnitTest {
             [[]],
             [['query' => 'SELECT * FROM foo', 'description' => 'Test Query']],
             [['query' => 'SELECT * FROM bar', 'description' => 'Another Query']],
-            [
+            [[
                 ['query' => 'SELECT * FROM baz', 'description' => 'Yet Another Query'],
                 ['query' => 'SELECT * FROM qux', 'description' => 'Final Query'],
-            ],
+            ]],
         ];
     }
 

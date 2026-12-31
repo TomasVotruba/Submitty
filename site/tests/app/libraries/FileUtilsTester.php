@@ -475,8 +475,7 @@ STRING;
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('joinPathsData')]
-    public function testJoinPaths() {
-        $args = func_get_args();
+    public function testJoinPaths(...$args) {
         $expected = $args[0];
         // In case we decide to test this on a non *nix system
         $rest = array_slice($args, 1);
