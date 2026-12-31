@@ -156,8 +156,8 @@ class MiscControllerTester extends BaseUnitTest {
         $core->setSessionManager($session_manager);
 
         $queries = $this->createMock(DatabaseQueries::class);
-        $queries->method('getGradeableConfig')->willReturn($this->createMock(Gradeable::class));
-        $queries->method('getGradedGradeable')->willReturn($this->createMock(GradedGradeable::class));
+        $queries->method('getGradeableConfig')->willReturn($this->createStub(Gradeable::class));
+        $queries->method('getGradedGradeable')->willReturn($this->createStub(GradedGradeable::class));
         $core->setQueries($queries);
 
         $this->useCourseMaterial($core, null);

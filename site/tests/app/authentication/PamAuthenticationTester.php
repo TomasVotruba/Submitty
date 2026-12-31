@@ -65,14 +65,14 @@ class PamAuthenticationTester extends BaseUnitTest {
     }
 
     public function testNoUserId() {
-        $core = $this->createMock(Core::class);
+        $core = $this->createStub(Core::class);
         /** @noinspection PhpParamsInspection */
         $pam = new PamAuthentication($core);
         $this->assertFalse($pam->authenticate());
     }
 
     public function testEmptyUserId() {
-        $core = $this->createMock(Core::class);
+        $core = $this->createStub(Core::class);
         /** @noinspection PhpParamsInspection */
         $pam = new PamAuthentication($core);
         $pam->setUserId('');
@@ -80,7 +80,7 @@ class PamAuthenticationTester extends BaseUnitTest {
     }
 
     public function testNoPassword() {
-        $core = $this->createMock(Core::class);
+        $core = $this->createStub(Core::class);
         /** @noinspection PhpParamsInspection */
         $pam = new PamAuthentication($core);
         $pam->setUserId('test');
@@ -88,7 +88,7 @@ class PamAuthenticationTester extends BaseUnitTest {
     }
 
     public function testEmptyPassword() {
-        $core = $this->createMock(Core::class);
+        $core = $this->createStub(Core::class);
         /** @noinspection PhpParamsInspection */
         $pam = new PamAuthentication($core);
         $pam->setUserId('test');

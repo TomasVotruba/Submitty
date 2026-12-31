@@ -75,8 +75,8 @@ class LateDayInfoTester extends BaseUnitTest {
     }
 
     public function testBadUserForSubmitter() {
-        $core = $this->createMock(Core::class);
-        $user = $this->createMock(User::class);
+        $core = $this->createStub(Core::class);
+        $user = $this->createStub(User::class);
         $submitter = $this->createMock(Submitter::class);
         $submitter->method('hasUser')->willReturn(false);
         $graded_gradeable = $this->createMockModel(GradedGradeable::class);

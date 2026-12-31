@@ -10,13 +10,13 @@ use tests\BaseUnitTest;
 
 class DatabaseAuthenticationTester extends BaseUnitTest {
     public function testNoUsername() {
-        $core = $this->createMock(Core::class);
+        $core = $this->createStub(Core::class);
         $auth = new DatabaseAuthentication($core);
         $this->assertFalse($auth->authenticate());
     }
 
     public function testNoPassword() {
-        $core = $this->createMock(Core::class);
+        $core = $this->createStub(Core::class);
         $auth = new DatabaseAuthentication($core);
         $auth->setUserId('test');
         $this->assertFalse($auth->authenticate());
