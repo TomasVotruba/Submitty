@@ -25,9 +25,7 @@ class DateUtilsTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider dayDiffProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dayDiffProvider')]
     public function testCalculateDayDiff(int $expected, string $date1, string $date2): void {
         $this->assertEquals($expected, DateUtils::calculateDayDiff($date1, $date2));
     }
@@ -49,9 +47,7 @@ class DateUtilsTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider validateTimestampProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validateTimestampProvider')]
     public function testValidateTimestamp(string $expected, bool $valid): void {
         $this->assertTrue(DateUtils::validateTimestamp($expected) === $valid);
     }
@@ -73,9 +69,7 @@ class DateUtilsTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider validateTimestampFormatProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validateTimestampFormatProvider')]
     public function testValidateTimestampForFormat(string $format, string $timestamp, bool $valid): void {
         $this->assertTrue(DateUtils::validateTimestampForFormat($format, $timestamp) === $valid);
     }
@@ -105,9 +99,7 @@ class DateUtilsTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider parseDateTimeProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('parseDateTimeProvider')]
     public function testParseDateTimeString(string $input, string $timezoneString, string $format, string $expected): void {
         $timezone = new \DateTimeZone($timezoneString);
         $datetime = DateUtils::parseDateTime($input, $timezone);
@@ -181,9 +173,7 @@ class DateUtilsTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider utcOffsetProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('utcOffsetProvider')]
     public function testGetUTCOffset(string $timezone, string $expected): void {
         $this->assertSame($expected, DateUtils::getUTCOffset($timezone));
     }
@@ -199,9 +189,7 @@ class DateUtilsTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider convertTimeStampProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('convertTimeStampProvider')]
     public function testConvertTimeStamp(string $timezone, string $timestamp, string $format, string $expected): void {
         $core = new Core();
         $config = new Config($core);
@@ -233,9 +221,7 @@ class DateUtilsTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider timeIntToStringProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('timeIntToStringProvider')]
     public function testTimeIntoToString(int $time, string $expected): void {
         $this->assertSame($expected, DateUtils::timeIntToString($time));
     }

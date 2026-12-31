@@ -142,16 +142,12 @@ PDF);
         ];
     }
 
-    /**
-     * @dataProvider elementDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('elementDataProvider')]
     public function testGetLastArrayElement($array, $first_element, $last_element) {
         $this->assertEquals($last_element, Utils::getLastArrayElement($array));
     }
 
-    /**
-     * @dataProvider elementDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('elementDataProvider')]
     public function testGetFirstArrayElement($array, $first_element, $last_element) {
         $this->assertEquals($first_element, Utils::getFirstArrayElement($array));
     }
@@ -250,9 +246,7 @@ PDF);
             ['test.png', true]
         ];
     }
-    /**
-     * @dataProvider imageDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('imageDataProvider')]
     public function testIsImage($name, $is_image) {
         $this->assertEquals($is_image, Utils::isImage($name));
     }
@@ -264,9 +258,7 @@ PDF);
             [__TEST_DATA__ . '/.gitkeep', false]
         ];
     }
-    /**
-     * @dataProvider uploadedImageProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('uploadedImageProvider')]
     public function testCheckUploadedImageFile($image_path, $expected) {
         try {
             $_FILES['test'] = [
@@ -283,10 +275,8 @@ PDF);
         }
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testCheckUploadedImageFileImageSizeFalse() {
         try {
             $_FILES['test'] = [
@@ -371,9 +361,7 @@ PDF);
         ];
     }
 
-    /**
-     * @dataProvider comparableNullableGtProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('comparableNullableGtProvider')]
     public function testCompareNullableGt($left, $right, $expected) {
         $this->assertEquals($expected, Utils::compareNullableGt($left, $right));
     }
@@ -391,9 +379,7 @@ PDF);
         ];
     }
 
-    /**
-     * @dataProvider safeCalcPercentProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('safeCalcPercentProvider')]
     public function testSafeCalcPercent($dividend, $divisor, $clamp, $expected) {
         $this->assertEquals($expected, Utils::safeCalcPercent($dividend, $divisor, $clamp));
     }
@@ -586,9 +572,7 @@ PDF);
         ];
     }
 
-    /**
-     * @dataProvider booleanProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('booleanProvider')]
     public function testConvertBooleans(mixed $variable, bool $boolean): void {
         // Strict assertion to assert actual boolean value is returned, not possibly equal other values, such as an integer or a string.
         $this->assertSame($boolean, Utils::getBooleanValue($variable));
@@ -765,9 +749,7 @@ PDF);
         ];
     }
 
-    /**
-     * @dataProvider returnBytesProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('returnBytesProvider')]
     public function testReturnBytes($byte_string, $expected) {
         $this->assertEquals($expected, Utils::returnBytes($byte_string));
     }
@@ -786,9 +768,7 @@ PDF);
         ];
     }
 
-    /**
-     * @dataProvider formatBytesProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('formatBytesProvider')]
     public function testFormatBytes($format, $bytes, $expected) {
         $this->assertEquals($expected, Utils::formatBytes($format, $bytes));
     }
@@ -806,9 +786,7 @@ PDF);
         ];
     }
 
-    /**
-     * @dataProvider formatBytesRoundingProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('formatBytesRoundingProvider')]
     public function testFormatBytesRounding($format, $bytes, $expected) {
         $this->assertEquals($expected, Utils::formatBytes($format, $bytes, true));
     }
@@ -1066,9 +1044,7 @@ PDF);
         ];
     }
 
-    /**
-     * @dataProvider webSocketPageIdentifierProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('webSocketPageIdentifierProvider')]
     public function testBuildWebSocketPageIdentifier($params, $expected) {
         $this->assertEquals($expected, Utils::buildWebSocketPageIdentifier($params));
     }
@@ -1097,9 +1073,7 @@ PDF);
         ];
     }
 
-    /**
-     * @dataProvider safeLinkProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('safeLinkProvider')]
     public function testIsSafeLink(string $url, bool $expected): void {
         $this->assertSame($expected, Utils::isSafeLink($url));
     }

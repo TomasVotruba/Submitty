@@ -140,7 +140,7 @@ class TeamControllerTester extends BaseUnitTest {
             ->willReturn($graded_gradeable);
     }
 
-    /** @dataProvider provideTestCleanInviteId */
+    #[\PHPUnit\Framework\Attributes\DataProvider('provideTestCleanInviteId')]
     public function testCleanInviteId(string $raw, string $expectation) {
         $controller = new ReflectionObject(new TeamController($this->core));
         $clean_invite_id_method = $controller->getMethod('cleanInviteId');

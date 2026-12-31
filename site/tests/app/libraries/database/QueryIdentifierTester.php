@@ -17,9 +17,7 @@ class QueryIdentifierTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider dataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('dataProvider')]
     public function testIdentify(string $query, string $expected): void {
          $this->assertEquals($expected, QueryIdentifier::identify($query));
     }
@@ -84,9 +82,7 @@ SQL;
         ];
     }
 
-    /**
-     * @dataProvider invalidQueriesDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalidQueriesDataProvider')]
     public function testInvalidQueriesReturnUnknown(string $query): void {
           $this->assertEquals(QueryIdentifier::UNKNOWN, QueryIdentifier::identify($query));
     }

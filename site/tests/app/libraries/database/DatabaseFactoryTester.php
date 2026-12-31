@@ -19,8 +19,8 @@ class DatabaseFactoryTester extends BaseUnitTest {
 
     /**
      * @param string $driver
-     * @dataProvider postgresqlDrivers
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('postgresqlDrivers')]
     public function testDatabaseFactoryPostgresql($driver) {
         $factory = new DatabaseFactory($driver);
         $this->assertInstanceOf(PostgresqlDatabase::class, $factory->getDatabase([]));

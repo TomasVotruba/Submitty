@@ -15,9 +15,7 @@ class GradeableTypeTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider typeDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('typeDataProvider')]
     public function testTypeToString(int $type_const, string $type_string): void {
         $this->assertEquals($type_string, GradeableType::typeToString($type_const));
     }
@@ -36,9 +34,7 @@ class GradeableTypeTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider stringDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('stringDataProvider')]
     public function testStringToType(string $type_string, int $type_const): void {
         $this->assertEquals($type_const, GradeableType::stringToType($type_string));
     }

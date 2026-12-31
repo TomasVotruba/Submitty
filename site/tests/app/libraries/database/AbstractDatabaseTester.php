@@ -159,9 +159,7 @@ SELECT * FROM test");
         unlink($db);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     public function testUsername() {
         $database = new SqliteDatabase(['memory' => true, 'username' => 'test']);
         $database->connect();
@@ -169,9 +167,7 @@ SELECT * FROM test");
         $database->disconnect();
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[\PHPUnit\Framework\Attributes\DoesNotPerformAssertions]
     public function testUsernameAndPassword() {
         $database = new SqliteDatabase(['memory' => true, 'username' => 'test', 'password' => 'test']);
         $database->connect();
@@ -315,9 +311,7 @@ SELECT * FROM test ORDER BY pid");
         ];
     }
 
-    /**
-     * @dataProvider booleanConverts
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('booleanConverts')]
     public function testConvertBooleanFalseString($value, $expected) {
         $database = new SqliteDatabase(['memory' => true]);
         $this->assertEquals($expected, $database->convertBoolean($value));

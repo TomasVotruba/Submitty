@@ -94,9 +94,7 @@ class ImageControllerTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider allowedPathProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('allowedPathProvider')]
     public function testAllowedPath(string $path) {
         $this->assertSame('', $this->showGraderImageEmbedded($path));
     }
@@ -111,9 +109,7 @@ class ImageControllerTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider deniedPathProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('deniedPathProvider')]
     public function testDeniedPath(string $path) {
         $this->assertEquals(
             ['status' => 'fail', 'message' => 'The image file could not be found'],

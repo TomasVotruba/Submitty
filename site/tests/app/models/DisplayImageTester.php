@@ -98,9 +98,7 @@ class DisplayImageTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider getImageBase64ResizeProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getImageBase64ResizeProvider')]
     public function testGetImageBase64Resize($new_cols, $new_rows): void {
         $test_imagick = new \Imagick($this->test_image_path);
 
@@ -166,9 +164,7 @@ class DisplayImageTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider saveUserImageProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('saveUserImageProvider')]
     public function testSaveUserImage(string $user_id, string $image_extension, string $tmp_file_path, string $folder): void {
         $core = $this->getMockCore(FileUtils::joinPaths(sys_get_temp_dir(), Utils::generateRandomString()));
         DisplayImage::saveUserImage($core, $user_id, $image_extension, $tmp_file_path, $folder);

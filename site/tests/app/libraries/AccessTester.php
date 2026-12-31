@@ -319,9 +319,7 @@ class AccessTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider checkGroupPrivilegeProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('checkGroupPrivilegeProvider')]
     public function testCheckGroupPrivilege($expect, $check, $minimum) {
         $this->assertEquals($expect, $this->access->checkGroupPrivilege($check, $minimum));
     }

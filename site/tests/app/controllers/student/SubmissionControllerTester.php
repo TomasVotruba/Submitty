@@ -26,10 +26,8 @@ use tests\utils\HighestVersion;
 use tests\utils\MaxSize;
 use tests\utils\NumParts;
 
-/**
- * @runTestsInSeparateProcesses
- * @preserveGlobalState disabled
- */
+#[\PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]
+#[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
 class SubmissionControllerTester extends BaseUnitTest {
     use \phpmock\phpunit\PHPMock;
 
@@ -355,10 +353,9 @@ class SubmissionControllerTester extends BaseUnitTest {
     /**
      * Visiting a gradeable page with an unseen gradeable notification should mark the
      * tied notification as seen.
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testShowHomeworkPageMarksNotificationAsSeenWhenUnseen(): void {
         $gradeable = $this->createMockGradeable(has_unseen_gradeable_notification: true);
         $graded_gradeable = $this->createMockGradedGradeable($gradeable, 0);
@@ -378,10 +375,9 @@ class SubmissionControllerTester extends BaseUnitTest {
     /**
      * Visiting a gradeable page without any unseen gradeable notifications should not
      * mark any notifications as seen.
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testShowHomeworkPageSkipsMarkSeenWhenNoUnseenNotification(): void {
         $gradeable = $this->createMockGradeable(has_unseen_gradeable_notification: false);
         $graded_gradeable = $this->createMockGradedGradeable($gradeable, 0);
@@ -399,9 +395,9 @@ class SubmissionControllerTester extends BaseUnitTest {
 
     /**
      * Basic upload, only one part and one file, simple sanity check.
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testUploadOneBucket() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -451,11 +447,10 @@ class SubmissionControllerTester extends BaseUnitTest {
 
     /**
      * Test what happens if we have two parts
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
     #[NumParts(2)]
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testUploadTwoBuckets() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -520,9 +515,9 @@ class SubmissionControllerTester extends BaseUnitTest {
 
     /**
      * Test what happens if we're uploading a zip that contains a directory.
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testZipWithDirectory() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -583,9 +578,9 @@ class SubmissionControllerTester extends BaseUnitTest {
     /**
      * Upload a second version of a gradeable with no previous files and different files per upload. Test
      * that both versions exist and neither bled over to the other.
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testSecondVersionNoPrevious() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -654,11 +649,9 @@ class SubmissionControllerTester extends BaseUnitTest {
         $this->assertEquals(['1', '2'], $dirs);
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
     #[NumParts(2)]
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testSecondVersionPreviousTwoParts() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -695,9 +688,9 @@ class SubmissionControllerTester extends BaseUnitTest {
     /**
      * Upload a second version of a gradeable that includes previous files, but there's no overlap in file names
      * so we should have one file in version 1 and two files in version 2
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testSecondVersionPreviousNoOverlap() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -748,10 +741,9 @@ class SubmissionControllerTester extends BaseUnitTest {
     /**
      * Upload a second version that has previous files that has the same filename as the file that's being uploaded.
      * This should only include the version that was uploaded (and not use the previous).
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testSecondVersionPreviousOverlap() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -807,10 +799,9 @@ class SubmissionControllerTester extends BaseUnitTest {
     /**
      * This tests what happens when we upload a second version of the gradeable that is a zip that contains a file
      * that overlaps the file from the first version.
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testSecondVersionPreviousOverlapZip() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -867,10 +858,9 @@ class SubmissionControllerTester extends BaseUnitTest {
      * Test that a previous file without an extension is correctly detected as conflicting
      * with a new file that has the same base name but with an extension.
      * Fixes issue #10047.
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testSecondVersionPreviousOverlapNoExtension() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -923,10 +913,9 @@ class SubmissionControllerTester extends BaseUnitTest {
     /**
      * Test uploading a zip that contains a file and a zip. We only unzip one level so we the inner zip should
      * be left alone.
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testZipInsideZip() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -968,10 +957,9 @@ class SubmissionControllerTester extends BaseUnitTest {
      * This tests what happens if we upload a zip that contains "test.txt" and "test2.txt" and try
      * uploading "test.txt" to the server, in that order. The free "test.txt" file should overwrite the one
      * in the zip (the one not in a zip contains a single 'a' while the two files in the zip are blank).
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testSameFilenameInZip() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -993,10 +981,9 @@ class SubmissionControllerTester extends BaseUnitTest {
 
     /**
      * This tests the same thing as testSameFilenameInZip(), however we submit "test.txt" before "zippedfiles.zip"
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testSameFilenameInZipReversed() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -1023,10 +1010,8 @@ class SubmissionControllerTester extends BaseUnitTest {
         $this->assertEquals(['.submit.timestamp', '.user_assignment_access.json', 'test.txt', 'test2.txt'], $files);
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testFilenameWithSpaces() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -1050,10 +1035,8 @@ class SubmissionControllerTester extends BaseUnitTest {
         $this->assertEquals(['.submit.timestamp', '.user_assignment_access.json', 'filename with spaces.txt'], $files);
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testZipContaingFilesWithSpaces() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -1243,10 +1226,8 @@ class SubmissionControllerTester extends BaseUnitTest {
         $this->assertFalse($return['status'] == 'success');
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testErrorMissingPreviousFile() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->once())
@@ -1293,9 +1274,8 @@ class SubmissionControllerTester extends BaseUnitTest {
     /**
      * Previous file names come from the client and are joined onto the previous version's path,
      * so anything other than a plain file name must be rejected before touching the filesystem.
-     *
-     * @dataProvider invalidPreviousFileNameProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalidPreviousFileNameProvider')]
     public function testInvalidPreviousFileName(string $filename) {
         $_POST['previous_files'] = json_encode([0 => [$filename]]);
 
@@ -1393,10 +1373,8 @@ class SubmissionControllerTester extends BaseUnitTest {
         $this->assertFalse($return['status'] == 'success');
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testErrorOnCopyingPrevious() {
         $this->addUploadFile('test1.txt');
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
@@ -1430,10 +1408,8 @@ class SubmissionControllerTester extends BaseUnitTest {
         chmod($prev, 0777);
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testErrorOnCopyingFile() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -1451,10 +1427,8 @@ class SubmissionControllerTester extends BaseUnitTest {
         $this->assertFalse($return['status'] == 'success');
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testErrorCleanupTempFiles() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -1534,10 +1508,8 @@ class SubmissionControllerTester extends BaseUnitTest {
         $this->assertFalse($return['status'] == 'success');
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testErrorBrokenHistoryFile() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -1557,10 +1529,9 @@ class SubmissionControllerTester extends BaseUnitTest {
 
     /**
      * We're testing that rolling back the history works on failure to upload the second version of the file
-     *
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
      */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testErrorHistorySecondVersion() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->exactly(2))
@@ -1604,10 +1575,8 @@ class SubmissionControllerTester extends BaseUnitTest {
         }
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testErrorWriteSettingsFile() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())
@@ -1628,10 +1597,8 @@ class SubmissionControllerTester extends BaseUnitTest {
         chmod($settings, 0777);
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testErrorWriteTimestampFile() {
         $this->getFunctionMock('app\controllers\student', 'is_uploaded_file')
             ->expects($this->any())

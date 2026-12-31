@@ -316,9 +316,7 @@ class CalendarInfoTester extends BaseUnitTest {
         $this->assertEquals(['' => [$item]], $info->getItemsByDate());
     }
 
-    /**
-     * @dataProvider submitButtonProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('submitButtonProvider')]
     public function testSubmitButton(?array $button_details, string $status_note, bool $disabled): void {
         $this->expectCookies(['calendar_color_csci1100f24' => 'var(--category-color-1)']);
         $course = $this->createCourse('f24', 'csci1100');
@@ -341,9 +339,7 @@ class CalendarInfoTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider accessLevelProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('accessLevelProvider')]
     public function testIsStudent(int $access_level, bool $expected): void {
         $this->expectCookies(['calendar_color_csci1100f24' => 'var(--category-color-1)']);
         $course = $this->createCourse('f24', 'csci1100');

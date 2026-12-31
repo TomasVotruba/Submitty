@@ -26,9 +26,7 @@ class NumbersUtilsTester extends TestCase {
         ];
     }
 
-    /**
-     * @dataProvider roundPointValueData
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('roundPointValueData')]
     public function testRoundPointValue(float $expectedValue, float $value, float $precision): void {
         $this->assertSame($expectedValue, NumberUtils::roundPointValue($value, $precision));
     }
@@ -46,9 +44,7 @@ class NumbersUtilsTester extends TestCase {
         ];
     }
 
-    /**
-     * @dataProvider randomIndicesData
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('randomIndicesData')]
     public function testGetRandomIndices(int $len, array $expected): void {
         $this->assertSame($expected, NumberUtils::getRandomIndices($len, 'test'));
     }

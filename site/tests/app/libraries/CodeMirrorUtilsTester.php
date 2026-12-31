@@ -5,9 +5,7 @@ namespace tests\app\libraries;
 use app\libraries\CodeMirrorUtils;
 
 class CodeMirrorUtilsTester extends \PHPUnit\Framework\TestCase {
-    /**
-     * @dataProvider codeMirrorModeDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('codeMirrorModeDataProvider')]
     public function testGetCodeMirrorMode(?string $type, string $expected): void {
         $this->assertSame($expected, CodeMirrorUtils::getCodeMirrorMode($type));
     }

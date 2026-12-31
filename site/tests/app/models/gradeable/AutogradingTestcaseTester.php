@@ -108,9 +108,7 @@ class AutogradingTestcaseTester extends BaseUnitTest {
         $this->assertFalse($testcase->canViewTestcaseMessage());
     }
 
-    /**
-     * @dataProvider disabledSetterProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('disabledSetterProvider')]
     public function testDisabledSettersThrow(string $method): void {
         $testcase = $this->createTestcase();
         $this->expectException(\BadFunctionCallException::class);

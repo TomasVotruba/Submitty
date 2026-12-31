@@ -64,9 +64,7 @@ class AutoGradedTestcaseTester extends BaseUnitTest {
         $this->assertEquals(4.0, $graded->getPoints());
     }
 
-    /**
-     * @dataProvider penaltyPointsProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('penaltyPointsProvider')]
     public function testPenaltyTestcaseClampsPoints(?float $awarded, float $expected): void {
         $details = $awarded === null ? [] : ['points_awarded' => $awarded];
         $graded = $this->createGradedTestcase($details, $this->createTestcase(-5));
@@ -107,9 +105,7 @@ class AutoGradedTestcaseTester extends BaseUnitTest {
         $graded->getAutocheck(0);
     }
 
-    /**
-     * @dataProvider disabledSetterProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('disabledSetterProvider')]
     public function testDisabledSettersThrow(string $method): void {
         $graded = $this->createGradedTestcase([]);
         $this->expectException(\BadFunctionCallException::class);

@@ -6,10 +6,8 @@ use app\libraries\routers\WebRouter;
 use tests\BaseUnitTest;
 use Symfony\Component\HttpFoundation\Request;
 
-/**
- * @runTestsInSeparateProcesses
- * @preserveGlobalState disabled
- */
+#[\PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]
+#[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
 class WebRouterTester extends BaseUnitTest {
     public function testLogin() {
         $core = $this->createMockCore(['logged_in' => false]);
@@ -85,8 +83,8 @@ class WebRouterTester extends BaseUnitTest {
 
     /**
      * @param string $url a url that is not accessible to the user
-     * @dataProvider randomUrlProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('randomUrlProvider')]
     public function testRedirectToLoginFromRandomUrl($url) {
         $core = $this->createMockCore(['logged_in' => false]);
         $request = Request::create($url);
@@ -96,8 +94,8 @@ class WebRouterTester extends BaseUnitTest {
 
     /**
      * @param string $url a url that is not accessible to the user
-     * @dataProvider randomUrlProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('randomUrlProvider')]
     public function testRedirectToHomeFromRandomUrl($url) {
         $core = $this->createMockCore(['logged_in' => true]);
         $request = Request::create($url);
@@ -157,8 +155,8 @@ class WebRouterTester extends BaseUnitTest {
 
     /**
      * @param string $url a url to an nonexistent API endpoint
-     * @dataProvider randomUrlProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('randomUrlProvider')]
     public function testApiNotFound($url) {
         $core = $this->createMockCore(['logged_in' => true]);
         $request = Request::create(

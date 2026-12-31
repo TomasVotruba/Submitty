@@ -30,9 +30,9 @@ class AccessControlTester extends BaseUnitTest {
      * @param array $min_permission
      * @param bool $logged_in
      *
-     * @dataProvider data
      * @throws \ReflectionException
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('data')]
     public function testAccess(
         $endpoint,
         $method = "GET",
@@ -136,18 +136,14 @@ class AccessControlTester extends BaseUnitTest {
         return [["INSTRUCTOR"], ["FULL_ACCESS_GRADER"], ["LIMITED_ACCESS_GRADER"], ["STUDENT"]];
     }
 
-    /**
-     * @dataProvider accessRoleProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('accessRoleProvider')]
     public function testAccessControlConstructor($role) {
         $access = new AccessControl(role: $role, permission: 'grading.simple');
         $this->assertEquals($role, $access->getRole());
         $this->assertEquals('grading.simple', $access->getPermission());
     }
 
-    /**
-     * @dataProvider accessRoleProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('accessRoleProvider')]
     public function testAccessControlSet($role) {
         $access = new AccessControl();
         $this->assertNull($access->getRole());

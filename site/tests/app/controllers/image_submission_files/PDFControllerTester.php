@@ -84,9 +84,7 @@ class PDFControllerTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider allowedPathProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('allowedPathProvider')]
     public function testAllowedPath(string $path) {
         $this->assertNull($this->showGraderPDFEmbedded('alice', $path, false));
     }
@@ -103,9 +101,7 @@ class PDFControllerTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider deniedPathProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('deniedPathProvider')]
     public function testDeniedPath(string $path) {
         $response = $this->showGraderPDFEmbedded('alice', $path, false);
         $this->assertInstanceOf(JsonResponse::class, $response);

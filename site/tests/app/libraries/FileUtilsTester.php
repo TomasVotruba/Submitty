@@ -81,10 +81,8 @@ class FileUtilsTester extends \PHPUnit\Framework\TestCase {
      * up after ourselves in the test.
      */
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testRecursiveRmDirFileFail() {
         FileUtils::createDir($this->path);
         file_put_contents(FileUtils::joinPaths($this->path, "test.txt"), "aa");
@@ -96,10 +94,8 @@ class FileUtilsTester extends \PHPUnit\Framework\TestCase {
         $this->assertTrue(rmdir($this->path));
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testRecursiveRmDirRecurseFail() {
         FileUtils::createDir($this->path);
         FileUtils::createDir(FileUtils::joinPaths($this->path, "a"));
@@ -327,9 +323,7 @@ STRING;
         ];
     }
 
-    /**
-     * @dataProvider validFileNameProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validFileNameProvider')]
     public function testCheckFileInZipName($filename, $expected) {
         FileUtils::createDir($this->path);
         $zip = new \ZipArchive();
@@ -342,9 +336,7 @@ STRING;
         );
     }
 
-    /**
-     * @dataProvider validFileNameProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validFileNameProvider')]
     public function testValidFileName($filename, $expected) {
         $this->assertSame($expected, FileUtils::isValidFileName($filename));
     }
@@ -381,9 +373,7 @@ STRING;
         ];
     }
 
-    /**
-     * @dataProvider submitterDirectoryProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('submitterDirectoryProvider')]
     public function testIsInSubmitterDirectory(string $path, string $gradeable_id, string $submitter_id, bool $expected) {
         $course_path = FileUtils::joinPaths($this->path, 'course');
         $files = [
@@ -429,9 +419,7 @@ STRING;
         ];
     }
 
-    /**
-     * @dataProvider inDirectoryProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('inDirectoryProvider')]
     public function testIsInDirectory(string $path, bool $expected) {
         foreach (['config/config.json', 'config/test_input/input.txt', 'config2/config.json', 'secret.txt'] as $file) {
             $file = FileUtils::joinPaths($this->path, $file);
@@ -465,9 +453,7 @@ STRING;
         ];
     }
 
-    /**
-     * @dataProvider validImageProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validImageProvider')]
     public function testIsValidImage($path, $expected) {
         $this->assertSame($expected, FileUtils::isValidImage($path));
     }
@@ -488,9 +474,7 @@ STRING;
         ];
     }
 
-    /**
-     * @dataProvider joinPathsData
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('joinPathsData')]
     public function testJoinPaths() {
         $args = func_get_args();
         $expected = $args[0];
@@ -528,9 +512,7 @@ STRING;
         ];
     }
 
-    /**
-     * @dataProvider contentTypeDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('contentTypeDataProvider')]
     public function testContentType(?string $filename, ?string $expected): void {
         $this->assertSame($expected, FileUtils::getContentType($filename));
     }
@@ -553,10 +535,8 @@ STRING;
         $this->assertEquals("0777", substr(sprintf('%o', fileperms($file_2)), -4));
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testRecursiveChmodFail() {
         $this->getFunctionMock("app\\libraries", "chmod")
             ->expects($this->once())
@@ -1100,9 +1080,7 @@ STRING;
         ];
     }
 
-    /**
-     * @dataProvider areWordsInFileProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('areWordsInFileProvider')]
     public function testAreWordsInFile($contents, $words, $expected) {
         FileUtils::createDir($this->path);
         $test_file = FileUtils::joinPaths($this->path, 'test.txt');
@@ -1173,9 +1151,7 @@ STRING;
         ];
     }
 
-    /**
-     * @dataProvider submissionMetaFileProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('submissionMetaFileProvider')]
     public function testIsSubmissionMetaFile($filename, $expected) {
         $this->assertSame($expected, FileUtils::isSubmissionMetaFile($filename));
     }
@@ -1262,9 +1238,7 @@ STRING;
         ];
     }
 
-    /**
-     * @dataProvider validPathProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validPathProvider')]
     public function testValidPath($path, $expected) {
         $this->assertSame($expected, FileUtils::validPath($path));
     }

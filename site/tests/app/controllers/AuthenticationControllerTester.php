@@ -11,10 +11,8 @@ use app\models\gradeable\Gradeable;
 use app\repositories\VcsAuthTokenRepository;
 use tests\BaseUnitTest;
 
-/**
- * @runTestsInSeparateProcesses
- * @preserveGlobalState disabled
- */
+#[\PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]
+#[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
 class AuthenticationControllerTester extends BaseUnitTest {
     public function setUp(): void {
         // set up variables that logger needs

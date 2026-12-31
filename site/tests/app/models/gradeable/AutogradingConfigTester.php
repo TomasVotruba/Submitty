@@ -80,9 +80,7 @@ class AutogradingConfigTester extends BaseUnitTest {
         $this->assertTrue($config->getHideTestDetails());
     }
 
-    /**
-     * @dataProvider gradeableMessageProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('gradeableMessageProvider')]
     public function testGradeableMessage(array $details, string $expected): void {
         $config = $this->createConfig($details);
         $this->assertEquals($expected, $config->getGradeableMessage());
@@ -129,9 +127,7 @@ class AutogradingConfigTester extends BaseUnitTest {
         $this->assertTrue($config->anyPoints());
     }
 
-    /**
-     * @dataProvider anyPointsProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('anyPointsProvider')]
     public function testAnyPointsWithSingleBucket(bool $hidden, bool $extra_credit): void {
         $config = $this->createConfig(['testcases' => [$this->createTestcaseDetails(1, $hidden, $extra_credit)]]);
         $this->assertTrue($config->anyPoints());
@@ -176,9 +172,7 @@ class AutogradingConfigTester extends BaseUnitTest {
         $this->assertEquals(10, $testcases[0]->getPoints());
     }
 
-    /**
-     * @dataProvider anyVisibleTestcasesProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('anyVisibleTestcasesProvider')]
     public function testAnyVisibleTestcases(array $testcases, bool $expected): void {
         $config = $this->createConfig(['testcases' => $testcases]);
         $this->assertSame($expected, $config->anyVisibleTestcases(null));
@@ -265,9 +259,7 @@ class AutogradingConfigTester extends BaseUnitTest {
         $this->assertFalse($config->hasLoadGradeableMessageEnabled('student'));
     }
 
-    /**
-     * @dataProvider firstTimeOnlyProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('firstTimeOnlyProvider')]
     public function testLoadGradeableMessageFirstTimeOnly(array $previous_access, bool $expected): void {
         $this->core = $this->createMockCore([], [], ['getGradeableAccessUser' => $previous_access]);
         $config = $this->createConfig([
@@ -285,9 +277,7 @@ class AutogradingConfigTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider disabledSetterProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('disabledSetterProvider')]
     public function testDisabledSettersThrow(string $method): void {
         $config = $this->createConfig();
         $this->expectException(\BadFunctionCallException::class);

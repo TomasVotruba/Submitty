@@ -68,9 +68,7 @@ class SqlToolboxControllerTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider toolboxInstructorQueriesProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('toolboxInstructorQueriesProvider')]
     public function testShowToolbox($query_list): void {
         $reflection = new ReflectionClass(Table::class);
         $tables = [
@@ -163,9 +161,7 @@ class SqlToolboxControllerTester extends BaseUnitTest {
         ];
     }
 
-    /**
-     * @dataProvider invalidQueryDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalidQueryDataProvider')]
     public function testInvalidQuery(string $query): void {
         $_POST['sql'] = $query;
         $expected = [

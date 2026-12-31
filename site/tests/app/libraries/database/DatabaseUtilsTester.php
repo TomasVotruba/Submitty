@@ -19,9 +19,7 @@ class DatabaseUtilsTester extends \PHPUnit\Framework\TestCase {
         ];
     }
 
-    /**
-     * @dataProvider formatQueryProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('formatQueryProvider')]
     public function testFormatQuery(string $sql, ?array $params, string $expected): void {
         $this->assertEquals($expected, DatabaseUtils::formatQuery($sql, $params));
     }

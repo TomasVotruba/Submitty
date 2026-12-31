@@ -25,10 +25,8 @@ class DownloadResponseTester extends TestCase {
         $this->assertEquals('application/pdf', $response->file_type);
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testRenderOutputsContentsVerbatim() {
         $core = new Core();
         $response = DownloadResponse::getDownloadResponse('file contents', 'my_file.txt', 'application/pdf');
@@ -38,10 +36,8 @@ class DownloadResponseTester extends TestCase {
         $this->assertEquals('file contents', $core->getOutput()->getOutput());
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testRenderOutputsEmptyContents() {
         $core = new Core();
         $response = DownloadResponse::getDownloadResponse();
@@ -49,10 +45,8 @@ class DownloadResponseTester extends TestCase {
         $this->assertEquals('', $core->getOutput()->getOutput());
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testRenderDoesNotThrow() {
         $core = new Core();
         $response = DownloadResponse::getDownloadResponse('binary-ish data', 'archive.zip', 'application/zip');

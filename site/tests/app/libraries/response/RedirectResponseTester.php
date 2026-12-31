@@ -9,10 +9,8 @@ use app\libraries\response\RedirectResponse;
 use PHPUnit\Framework\TestCase;
 
 class RedirectResponseTester extends TestCase {
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testRedirectResponse() {
         $core = new Core();
         $core->setTesting(true);

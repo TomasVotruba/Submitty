@@ -76,10 +76,8 @@ EOD;
         $this->validateJsonResponse();
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testRedirectOnlyResponse() {
         $redirect_response = new RedirectResponse('http://example.com');
         $response = MultiResponse::RedirectOnlyResponse($redirect_response);
@@ -90,10 +88,8 @@ EOD;
         $this->validateRedirectResponse();
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testWebAndRedirectResponseUsesRedirect() {
         $web_response = new WebResponse("Error", "errorPage", "You don't have access to this page.");
         $redirect_response = new RedirectResponse('http://example.com');
@@ -110,10 +106,8 @@ EOD;
         $this->validateWebResponse();
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testRedirectAndJsonResponseUsesRedirect() {
         $redirect_response = new RedirectResponse('http://example.com');
         $json_response = JsonResponse::getSuccessResponse(['test' => true]);

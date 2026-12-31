@@ -362,9 +362,7 @@ class UserTester extends \PHPUnit\Framework\TestCase {
         return $return;
     }
 
-    /**
-     * @dataProvider validateUserDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validateUserDataProvider')]
     public function testValidateUserData(string $field, ?string $value, bool $expected): void {
         $this->assertSame($expected, User::validateUserData($field, $value));
     }

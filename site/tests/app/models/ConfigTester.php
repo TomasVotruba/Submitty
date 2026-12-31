@@ -522,10 +522,9 @@ class ConfigTester extends \PHPUnit\Framework\TestCase {
     }
 
     /**
-     * @dataProvider getRequiredSections
-     *
      * @param string $section
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getRequiredSections')]
     public function testMissingSections($section) {
         try {
             $extra = [$section => null];
@@ -565,11 +564,10 @@ class ConfigTester extends \PHPUnit\Framework\TestCase {
     }
 
     /**
-     * @dataProvider getRequiredSettings
-     *
      * @param string $section
      * @param string $setting
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getRequiredSettings')]
     public function testMissingSectionSetting($section, $setting) {
         try {
             $extra = [$section => [$setting => null]];
@@ -697,9 +695,7 @@ class ConfigTester extends \PHPUnit\Framework\TestCase {
         return [['url'], ['uid'], ['bind_dn']];
     }
 
-    /**
-     * @dataProvider ldapOptionsDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('ldapOptionsDataProvider')]
     public function testExceptionMissingLdapOptionUrl(string $option): void {
         $extra = [
             'authentication_method' => 'LdapAuthentication',

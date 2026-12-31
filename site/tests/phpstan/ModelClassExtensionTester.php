@@ -25,9 +25,7 @@ class ModelClassExtensionTester extends PHPStanTestCase {
         ];
     }
 
-    /**
-     * @dataProvider methodDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('methodDataProvider')]
     public function testHasMethod(string $class, string $method, bool $expected): void {
         $broker = $this->createReflectionProvider();
         $extension = new ModelClassExtension();
@@ -35,9 +33,7 @@ class ModelClassExtensionTester extends PHPStanTestCase {
         $this->assertSame($expected, $extension->hasMethod($reflection, $method));
     }
 
-    /**
-     * @dataProvider methodDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('methodDataProvider')]
     public function testGetMethod(string $class, string $method, bool $expected): void {
         $broker = $this->createReflectionProvider();
         $extension = new ModelClassExtension();

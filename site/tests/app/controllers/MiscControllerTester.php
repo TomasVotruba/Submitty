@@ -52,11 +52,9 @@ class MiscControllerTester extends BaseUnitTest {
         }
     }
 
-    /**
-     * @dataProvider userDataProvider
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\DataProvider('userDataProvider')]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testReadFileSite($user_details): void {
         $this->getFunctionMock('app\controllers', 'header')
             ->expects($this->once())
@@ -87,9 +85,7 @@ class MiscControllerTester extends BaseUnitTest {
         $this->assertEquals('body {}', $file_contents);
     }
 
-    /**
-     * @dataProvider userDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('userDataProvider')]
     public function testReadFileDirectoryTraversal($user_details): void {
         $core = new Core();
         $user = new User($core, $user_details);
@@ -260,9 +256,7 @@ class MiscControllerTester extends BaseUnitTest {
             : $controller->displayFile('course_materials', $course_material->getPath(), 'hw1', 'test');
     }
 
-    /**
-     * @dataProvider userDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('userDataProvider')]
     public function testReadFileOnlyServesSiteDirectory($user_details): void {
         $core = $this->createCourseCore($user_details);
         $path = $this->writeCourseFile('uploads/course_materials/exam.txt', 'answers');
@@ -270,10 +264,8 @@ class MiscControllerTester extends BaseUnitTest {
         $this->assertReadFileDenied($core, 'course_materials', $path);
     }
 
-    /**
-     * @runInSeparateProcess
-     * @preserveGlobalState disabled
-     */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testReadFileServesTheCheckedPath(): void {
         $this->getFunctionMock('app\controllers', 'header')->expects($this->once());
         $core = $this->createCourseCore(self::getUserDetails(User::GROUP_INSTRUCTOR));
@@ -296,9 +288,7 @@ class MiscControllerTester extends BaseUnitTest {
         yield 'subdirectory with trailing slash' => ['sub/'];
     }
 
-    /**
-     * @dataProvider directoryPathProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('directoryPathProvider')]
     public function testReadFileDeniesDirectories(string $path): void {
         $core = $this->createCourseCore(self::getUserDetails(User::GROUP_INSTRUCTOR));
         $this->writeCourseFile('site/sub/override.css', 'body {}');
@@ -327,9 +317,7 @@ class MiscControllerTester extends BaseUnitTest {
         }
     }
 
-    /**
-     * @dataProvider restrictedCourseMaterialProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('restrictedCourseMaterialProvider')]
     public function testDisplayFileChecksCourseMaterialWhenGivenGradeable(string $lookup, \DateTime $release_date, ?string $section, string $message): void {
         $core = $this->createCourseCore(self::getUserDetails(User::GROUP_STUDENT));
         $path = $this->writeCourseFile('uploads/course_materials/exam.txt', 'answers');
@@ -356,9 +344,7 @@ class MiscControllerTester extends BaseUnitTest {
         }
     }
 
-    /**
-     * @dataProvider permittedCourseMaterialProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('permittedCourseMaterialProvider')]
     public function testDisplayFileAllowsPermittedCourseMaterialWhenGivenGradeable(string $lookup, int $group, \DateTime $release_date, ?string $section): void {
         $core = $this->createCourseCore(self::getUserDetails($group));
         $path = $this->writeCourseFile('uploads/course_materials/notes.txt', 'notes');
