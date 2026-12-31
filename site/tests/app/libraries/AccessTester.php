@@ -417,9 +417,7 @@ class AccessTester extends BaseUnitTest {
         $instructor = $this->createMockModel(User::class);
         $instructor->method('getGroup')->willReturn(User::GROUP_INSTRUCTOR);
 
-        $poll = $this->getMockBuilder(\app\entities\poll\Poll::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $poll = $this->createMock(\app\entities\poll\Poll::class);
         $poll->method('isVisible')->willReturn(true);
 
         // poll.view should be accessible to all groups
